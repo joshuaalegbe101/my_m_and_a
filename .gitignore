@@ -1,0 +1,13 @@
+# CSV files from Only Wood Box acquisition
+*.csv
+
+# Python cache
+__pycache__/
+
+
+# IDE
+.vscode/
+
+
+# OS files
+.DS_Store
