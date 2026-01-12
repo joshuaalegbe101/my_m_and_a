@@ -18,6 +18,12 @@ def csv_to_sql(csv_content, database, table_name):
     conn = sqlite3.connect(database)
     cur = conn.cursor()
 
+     # Convert DataFrame to CSV buffer if needed
+    if isinstance(csv_content, pd.DataFrame):
+        csv_buffer = StringIO()
+        csv_content.to_csv(csv_buffer, index=False)
+        csv_content = csv_buffer
+
     csv_content.seek(0)
     lines = csv_content.read().strip().split("\n")
 

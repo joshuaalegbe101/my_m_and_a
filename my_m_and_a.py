@@ -26,8 +26,8 @@ def my_m_and_a(content_database_1, content_database_2, content_database_3):
     df1_clean['Age'] = df1['Age']
     df1_clean['City'] = df1['City'].str.title()
     df1_clean['Country'] = df1['Country'].replace(country_map)
-    df1_clean['CreatedAt'] = ''
-    df1_clean['Referral'] = ''
+    df1_clean['created_at'] = np.nan
+    df1_clean['referral'] = np.nan
 
     def clean_name(name):
         name_clean = re.sub(r'["\\]', '', name).title()
@@ -47,18 +47,9 @@ def my_m_and_a(content_database_1, content_database_2, content_database_3):
     df2_clean['Gender'] = df2.iloc[:,2].replace(gender_map)
     df2_clean['FirstName'], df2_clean['LastName'] = zip(*df2.iloc[:,3].apply(clean_name))
     df2_clean['Email'] = df2.iloc[:,4].str.replace('"', '').str.lower()
-    df2_clean['Country'] = ''
-    df2_clean['CreatedAt'] = ''
-    df2_clean['Referral'] = ''
-
-    
-    #merged_df = pd.concat([df1_clean, df2_clean], ignore_index=True)
-    '''
-    csv_buffer = StringIO()
-    merged_df.to_csv(csv_buffer, index=False)
-    csv_buffer.seek(0)
-    return csv_buffer
-    '''
+    df2_clean['Country'] = np.nan
+    df2_clean['created_at'] = np.nan
+    df2_clean['referral'] = np.nan
 
     #clean content_database 3
     df3 = pd.read_csv(content_database_3, header=None)
@@ -98,11 +89,11 @@ def my_m_and_a(content_database_1, content_database_2, content_database_3):
         "Age": parts["age_raw"],      
         "City": parts["city_raw"],
         "Country": parts["country_raw"],
-        "CreatedAt": np.nan,      
-        "Referral": np.nan,            
+        "created_at": np.nan,      
+        "referral": np.nan,            
     })
 
-    merged_df = pd.concat([df1_clean, df2_clean, df3_clean])
+    merged_df = pd.concat([df1_clean, df2_clean, df3_clean], ignore_index=True)
     
     #Final Normailzation for Gender, Age, City, and Name
     merged_df['Gender'] = merged_df['Gender'].astype('string').str.strip().str.title()
@@ -123,9 +114,5 @@ if __name__ == "__main__":
     content_database_1 = "https://storage.googleapis.com/qwasar-public/only_wood_customer_us_1.csv"
     content_database_2 = "https://storage.googleapis.com/qwasar-public/only_wood_customer_us_2.csv"
     content_database_3 = "https://storage.googleapis.com/qwasar-public/only_wood_customer_us_3.csv"
-    df3 = pd.read_csv(content_database_3, header=None)
-    pd.set_option("display.max_colwidth", None)
-    pd.set_option("display.width", None)
-    print(df3.head(4))
-    #merged_csv = my_m_and_a(content_database_1, content_database_2, content_database_3)
-    #my_ds_babel.csv_to_sql(merged_csv, 'plastic_free_boutique.sql', 'customers')
+    merged_csv = my_m_and_a(content_database_1, content_database_2, content_database_3)
+    my_ds_babel.csv_to_sql(merged_csv, 'plastic_free_boutique.sql', 'customers')
