@@ -2,18 +2,18 @@
 ***
 
 ## Task
-TODO - What is the problem? And where is the challenge?
+Given Custoemr data from 3 different CSV files of varying formats, clean and merge them into 1 dataframe then insert that data into the Customers table.
 
 ## Description
-TODO - How have you solved the problem?
+We did cleaning, normalizing, and merging of the three customer datasets into a single, well-structured pandas DataFrame. The implementation standardized fields such as gender, age, city, and names while removing malformed values with the final output conforming to the specified schema. (Also used Regex and Numpy)
 
 ## Installation
-TODO - How to install your project? npm install? make? make re?
+Install Python 3.9, pandas, numpy and the my_ds_babel must be available/installed on the Python path.
 
 ## Usage
-TODO - How does it work?
+Run the command below to add the merged dataset to the Customers table of the database.
 ```
-./my_project argument1 argument2
+python my_m_and_a.py
 ```
 
 ### The Core Team

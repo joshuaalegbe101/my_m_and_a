@@ -10,6 +10,7 @@ def sql_to_csv(database, table_name):
     conn = sqlite3.connect(database)
     query = f"SELECT * FROM {table_name}"
     df = pd.read_sql_query(query, conn)
+    print(df)
     
     return df.to_csv(index=False, line_terminator='\n').rstrip('\n')
 
