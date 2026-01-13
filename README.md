@@ -11,7 +11,7 @@ We did cleaning, normalizing, and merging of the three customer datasets into a 
 Install Python 3.9, pandas, numpy and the my_ds_babel must be available/installed on the Python path.
 
 ## Usage
-Run the command below to add the merged dataset to the Customers table of the database.
+Run the command below to add the merged dataset to the Customers table of the database. The database file will be created upon running my_m_and_a.py
 ```
 python my_m_and_a.py
 ```
